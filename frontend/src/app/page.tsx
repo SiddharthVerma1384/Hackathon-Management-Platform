@@ -56,51 +56,51 @@ export default function Home() {
       />
       <HackathonCard
         title="CODE NEXUS"
-        image="/hack1.png"
-        tracks={["FinTech", "Social Impact"]}
-        registrationEnds="31 May, 2027"
-        startDate="15 June, 2027"
-        endDate="15 July, 2027"
+        image="/code_nexus.png"
+        tracks={["Web Development", "Cybersecurity"]}
+        registrationEnds="10 Feb, 2027"
+        startDate="14 Feb, 2027"
+        endDate="16 Feb, 2027"
       />
       <HackathonCard
         title="INNOVATE X"
-        image="/hack1.png"
-        tracks={["FinTech", "Social Impact"]}
-        registrationEnds="31 May, 2027"
-        startDate="15 June, 2027"
-        endDate="15 July, 2027"
+        image="/innovate.png"
+        tracks={["Smart Cities","Digital Transformation"]}
+        registrationEnds="5 Jan, 2027"
+        startDate="10 Jan, 2027"
+        endDate="10 Feb, 2027"
       />
       <HackathonCard
         title="ECO SOLVE"
-        image="/hack1.png"
-        tracks={["FinTech", "Social Impact"]}
-        registrationEnds="31 May, 2027"
-        startDate="15 June, 2027"
-        endDate="15 July, 2027"
+        image="/eco.png"
+        tracks={["Renewable Energy", "Water Conservation"]}
+        registrationEnds="20 Feb, 2027"
+        startDate="1 March, 2027"
+        endDate="3 March, 2027"
       />
       <HackathonCard
         title="LAUNCH PAD"
-        image="/hack1.png"
-        tracks={["FinTech", "Social Impact"]}
-        registrationEnds="31 May, 2027"
-        startDate="15 June, 2027"
-        endDate="15 July, 2027"
+        image="/launch_pad.png"
+        tracks={["E-Commerce", "Business Automation"]}
+        registrationEnds="15 Jan, 2027"
+        startDate="25 Jan, 2027"
+        endDate="25 Feb, 2027"
       />
       <HackathonCard
         title="DATA QUEST"
-        image="/hack1.png"
-        tracks={["FinTech", "Social Impact"]}
-        registrationEnds="31 May, 2027"
-        startDate="15 June, 2027"
-        endDate="15 July, 2027"
+        image="/data_quest.png"
+        tracks={["Artificial Intelligence", "Computer Vision"]}
+        registrationEnds="31 Jan, 2027"
+        startDate="5 Feb, 2027"
+        endDate="7 Feb, 2027"
       />
       <HackathonCard
         title="TECH SYNC"
-        image="/hack1.png"
-        tracks={["FinTech", "Social Impact"]}
-        registrationEnds="31 May, 2027"
-        startDate="15 June, 2027"
-        endDate="15 July, 2027"
+        image="/tech_sync.png"
+        tracks={["Robotics", "Embedded Systems"]}
+        registrationEnds="15 March, 2027"
+        startDate="20 March, 2027"
+        endDate="20 April, 2027"
       />
       </div>
     </div>
