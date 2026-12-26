@@ -73,7 +73,7 @@ function HackathonCard({
       {/* Register/Login */}
       <div className="mt-5 bg-blue-600 hover:bg-blue-700 text-white text-center py-2 rounded-lg cursor-pointer">
         <p className="font-semibold">
-          Register/Login
+          Register
         </p>
       </div>
 

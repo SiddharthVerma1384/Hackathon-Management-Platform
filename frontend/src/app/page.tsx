@@ -4,7 +4,7 @@ export default function Home() {
   return (
     <div>
       <div className="header">
-        <h1> HACKATHON MANAGEMENT PLATFORM </h1>
+        <h1> HACKHUB </h1>
         <p className="signup"> Sign up </p>
         <p className="login"> Login </p>
       </div>
@@ -55,7 +55,7 @@ export default function Home() {
         endDate="15 July, 2027"
       />
       <HackathonCard
-        title="FLOW TO THE FUTURE"
+        title="CODE NEXUS"
         image="/hack1.png"
         tracks={["FinTech", "Social Impact"]}
         registrationEnds="31 May, 2027"
@@ -63,7 +63,7 @@ export default function Home() {
         endDate="15 July, 2027"
       />
       <HackathonCard
-        title="FLOW TO THE FUTURE"
+        title="INNOVATE X"
         image="/hack1.png"
         tracks={["FinTech", "Social Impact"]}
         registrationEnds="31 May, 2027"
@@ -71,7 +71,7 @@ export default function Home() {
         endDate="15 July, 2027"
       />
       <HackathonCard
-        title="FLOW TO THE FUTURE"
+        title="ECO SOLVE"
         image="/hack1.png"
         tracks={["FinTech", "Social Impact"]}
         registrationEnds="31 May, 2027"
@@ -79,7 +79,7 @@ export default function Home() {
         endDate="15 July, 2027"
       />
       <HackathonCard
-        title="FLOW TO THE FUTURE"
+        title="LAUNCH PAD"
         image="/hack1.png"
         tracks={["FinTech", "Social Impact"]}
         registrationEnds="31 May, 2027"
@@ -87,7 +87,7 @@ export default function Home() {
         endDate="15 July, 2027"
       />
       <HackathonCard
-        title="FLOW TO THE FUTURE"
+        title="DATA QUEST"
         image="/hack1.png"
         tracks={["FinTech", "Social Impact"]}
         registrationEnds="31 May, 2027"
@@ -95,7 +95,7 @@ export default function Home() {
         endDate="15 July, 2027"
       />
       <HackathonCard
-        title="FLOW TO THE FUTURE"
+        title="TECH SYNC"
         image="/hack1.png"
         tracks={["FinTech", "Social Impact"]}
         registrationEnds="31 May, 2027"
