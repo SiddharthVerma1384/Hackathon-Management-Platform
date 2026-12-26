@@ -1,5 +1,5 @@
 import Image from "next/image";
-
+import HackathonCard from "./hackathonCard";
 export default function Home() {
   return (
     <div>
@@ -19,7 +19,8 @@ export default function Home() {
         />
       </form>
 
-      <div className="H1">
+
+      {/* <div className="H1">
         <img className="h1_img" src="/hack1.png" alt="Hackathon1" width={400} height={200} />
         <b className="name1">FLOW TO THE FUTURE</b>
 
@@ -39,8 +40,68 @@ export default function Home() {
         </div>
 
         <div className="register">
-          <p> Register </p>
+          <p> Register/Login </p>
         </div>
+      </div> */}
+      {/* <div className={`w-full m-5 ml-8 mr-8 p-4 flex flex-wrap gap-8`}> */}
+      <div className="w-full px-8 py-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+      <HackathonCard
+        title="FLOW TO THE FUTURE"
+        image="/hack1.png"
+        tracks={["FinTech", "Social Impact"]}
+        registrationEnds="31 May, 2027"
+        startDate="15 June, 2027"
+        endDate="15 July, 2027"
+      />
+      <HackathonCard
+        title="FLOW TO THE FUTURE"
+        image="/hack1.png"
+        tracks={["FinTech", "Social Impact"]}
+        registrationEnds="31 May, 2027"
+        startDate="15 June, 2027"
+        endDate="15 July, 2027"
+      />
+      <HackathonCard
+        title="FLOW TO THE FUTURE"
+        image="/hack1.png"
+        tracks={["FinTech", "Social Impact"]}
+        registrationEnds="31 May, 2027"
+        startDate="15 June, 2027"
+        endDate="15 July, 2027"
+      />
+      <HackathonCard
+        title="FLOW TO THE FUTURE"
+        image="/hack1.png"
+        tracks={["FinTech", "Social Impact"]}
+        registrationEnds="31 May, 2027"
+        startDate="15 June, 2027"
+        endDate="15 July, 2027"
+      />
+      <HackathonCard
+        title="FLOW TO THE FUTURE"
+        image="/hack1.png"
+        tracks={["FinTech", "Social Impact"]}
+        registrationEnds="31 May, 2027"
+        startDate="15 June, 2027"
+        endDate="15 July, 2027"
+      />
+      <HackathonCard
+        title="FLOW TO THE FUTURE"
+        image="/hack1.png"
+        tracks={["FinTech", "Social Impact"]}
+        registrationEnds="31 May, 2027"
+        startDate="15 June, 2027"
+        endDate="15 July, 2027"
+      />
+      <HackathonCard
+        title="FLOW TO THE FUTURE"
+        image="/hack1.png"
+        tracks={["FinTech", "Social Impact"]}
+        registrationEnds="31 May, 2027"
+        startDate="15 June, 2027"
+        endDate="15 July, 2027"
+      />
       </div>
     </div>
   );
