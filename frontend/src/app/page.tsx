@@ -4,8 +4,44 @@
 import { TypeAnimation } from "react-type-animation";
 import HackathonCard from "./hackathonCard";
 import Container from "@/components/container/Container";
+import { useEffect, useState } from "react";
+import { getHackathons } from "@/lib/api";
+
+
+interface Hackathon {
+  hack_id: number;
+  hack_name: string;
+  start_date: string;
+  end_date: string;
+  image_url: string;
+  reg_date: string;
+}
 
 export default function Home() {
+
+  // 1. States
+  const [hackathons, setHackathons] = useState<Hackathon[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  // 2. API call
+  useEffect(() => {
+    async function fetchHackathons() {
+      try {
+        const data = await getHackathons();
+        setHackathons(data);
+      } catch (err) {
+        setError("Unable to load hackathons.");
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchHackathons();
+  }, []);
+
+
   return (
     <main className="min-h-screen w-full box-border relative isolate overflow-x-hidden text-white antialiased before:content-[''] before:fixed before:inset-0 before:-z-10 before:bg-[url('/space.png')] before:bg-cover before:bg-center before:bg-no-repeat">
 
@@ -61,69 +97,16 @@ export default function Home() {
       {/* Hackathon Cards */}
       <Container className="w-full px-4 sm:px-6 lg:px-10 pb-8 grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
 
+        {hackathons.map((hackathon) => (
         <HackathonCard
-          title="FLOW TO THE FUTURE"
-          image="/hack1.png"
-          tracks={["FinTech", "Social Impact"]}
-          registrationEnds="31 May, 2027"
-          startDate="15 June, 2027"
-          endDate="15 July, 2027"
+          image={hackathon.image_url}
+          title={hackathon.hack_name}
+          tracks={[]}
+          registrationEnds={hackathon.reg_date}
+          startDate={hackathon.start_date}
+          endDate={hackathon.end_date}
         />
-
-        <HackathonCard
-          title="CODE NEXUS"
-          image="/code_nexus.png"
-          tracks={["Web Development", "Cybersecurity"]}
-          registrationEnds="10 Feb, 2027"
-          startDate="14 Feb, 2027"
-          endDate="16 Feb, 2027"
-        />
-
-        <HackathonCard
-          title="INNOVATE X"
-          image="/innovate.png"
-          tracks={["Smart Cities", "Digital Transformation"]}
-          registrationEnds="5 Jan, 2027"
-          startDate="10 Jan, 2027"
-          endDate="10 Feb, 2027"
-        />
-
-        <HackathonCard
-          title="ECO SOLVE"
-          image="/eco.png"
-          tracks={["Renewable Energy", "Water Conservation"]}
-          registrationEnds="20 Feb, 2027"
-          startDate="1 March, 2027"
-          endDate="3 March, 2027"
-        />
-
-        <HackathonCard
-          title="LAUNCH PAD"
-          image="/launch_pad.png"
-          tracks={["E-Commerce", "Business Automation"]}
-          registrationEnds="15 Jan, 2027"
-          startDate="25 Jan, 2027"
-          endDate="25 Feb, 2027"
-        />
-
-        <HackathonCard
-          title="DATA QUEST"
-          image="/data_quest.png"
-          tracks={["Artificial Intelligence", "Computer Vision"]}
-          registrationEnds="31 Jan, 2027"
-          startDate="5 Feb, 2027"
-          endDate="7 Feb, 2027"
-        />
-
-        <HackathonCard
-          title="TECH SYNC"
-          image="/tech_sync.png"
-          tracks={["Robotics", "Embedded Systems"]}
-          registrationEnds="15 March, 2027"
-          startDate="20 March, 2027"
-          endDate="20 April, 2027"
-        />
-
+      ))}
       </Container>
 
     </main>
