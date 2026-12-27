@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from datetime import date
 from typing import Optional
 
@@ -13,6 +13,7 @@ class HackathonCreate(BaseModel):
     prize_pool:Optional[str]=None
     registration_deadline:Optional[date]=None
     image_url: str | None = None
+    tracks: list[str] = Field(default_factory=list)
 
 class HackathonResponse(HackathonCreate):
     hack_id:int

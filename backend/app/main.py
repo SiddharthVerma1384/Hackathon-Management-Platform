@@ -80,9 +80,10 @@
 
 from fastapi import FastAPI, Depends, status, UploadFile, File, HTTPException, Form
 from sqlalchemy.orm import Session
-from app.database import get_db
+from sqlalchemy import text
+from app.database import Base, engine, get_db
 from app.models.hackathon import Hackathon
-from app.schemas.hackathon import HackathonCreate, HackathonResponse
+from app.schemas.hackathon import HackathonResponse
 from fastapi.middleware.cors import CORSMiddleware
 from datetime import date
 from typing import Optional
@@ -90,6 +91,17 @@ import cloudinary.uploader
 import app.cloudinary_config
 
 app = FastAPI()
+
+@app.on_event("startup")
+def initialize_database():
+    Base.metadata.create_all(bind=engine)
+    with engine.begin() as connection:
+        connection.execute(
+            text(
+                "ALTER TABLE hackathons "
+                "ADD COLUMN IF NOT EXISTS tracks JSON NOT NULL DEFAULT '[]'::json"
+            )
+        )
 
 app.add_middleware(
     CORSMiddleware,
@@ -120,6 +132,7 @@ async def create_hackathon(
     location: Optional[str] = Form(None),
     prize_pool: Optional[str] = Form(None),
     registration_deadline: Optional[date] = Form(None),
+    tracks: list[str] = Form(default=[]),
     file: UploadFile = File(...),
     db: Session = Depends(get_db)
 ):
@@ -148,7 +161,8 @@ async def create_hackathon(
             location=location,
             prize_pool=prize_pool,
             registration_deadline=registration_deadline,
-            image_url=image_url
+            image_url=image_url,
+            tracks=tracks
         )
 
         db.add(new_hackathon)
@@ -175,9 +189,20 @@ async def create_hackathon(
 )
 def get_hackathons(db: Session = Depends(get_db)):
 
-    hackathons = db.query(Hackathon).all()
+    hackathons = db.query(Hackathon).order_by(Hackathon.hack_id).all()
 
     return hackathons
+
+
+@app.get(
+    "/hackathons/{hackathon_id}",
+    response_model=HackathonResponse
+)
+def get_hackathon(hackathon_id: int, db: Session = Depends(get_db)):
+    hackathon = db.get(Hackathon, hackathon_id)
+    if hackathon is None:
+        raise HTTPException(status_code=404, detail="Hackathon not found")
+    return hackathon
 
 
 # Standalone image upload endpoint

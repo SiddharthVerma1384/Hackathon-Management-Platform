@@ -1,14 +1,8 @@
-interface HackathonCardProps {
-  title: string;
-  image: string;
-  tracks: string[];
-  registrationEnds: string;
-  startDate: string;
-  endDate: string;
-  className?: string;
-}
+import type { HackathonCardProps } from "@/types/hackathon";
+import Link from "next/link";
 
 function HackathonCard({
+  hack_id,
   title,
   image,
   tracks,
@@ -39,7 +33,7 @@ function HackathonCard({
       {/* Image */}
       <img
         className="w-full aspect-video object-cover rounded-lg"
-        src={image}
+        src={image ?? "/hack1.png"}
         alt={title}
       />
 
@@ -51,13 +45,14 @@ function HackathonCard({
       {/* Tracks */}
       <div className="flex flex-wrap gap-2 mt-2 sm:mt-3">
 
-        {tracks.map((track, index) => (
-          <p
-            key={index}
-            className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-[clamp(0.75rem,0.72rem+0.15vw,0.875rem)] font-medium"
+        {tracks.map((track) => (
+          <button
+            key={track}
+            type="button"
+            className="rounded-full border border-blue-200/70 bg-blue-100 px-3 py-1 text-[clamp(0.75rem,0.72rem+0.15vw,0.875rem)] font-medium text-blue-800"
           >
             {track}
-          </p>
+          </button>
         ))}
 
       </div>
@@ -80,13 +75,14 @@ function HackathonCard({
       </div>
 
       {/* Register/Login */}
-      <div className="mt-auto flex items-center justify-center min-h-11 px-4 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 active:scale-95 text-white text-center rounded-lg cursor-pointer select-none touch-manipulation transition duration-200">
-
+      <Link
+        href={`/hackathons/${hack_id}`}
+        className="mt-auto flex min-h-11 items-center justify-center rounded-lg bg-blue-600 px-4 text-center text-white transition duration-200 hover:bg-blue-700 active:scale-95 active:bg-blue-800"
+      >
         <p className="font-semibold text-[clamp(0.875rem,0.82rem+0.25vw,1rem)]">
-          Register
+          View details &amp; register
         </p>
-
-      </div>
+      </Link>
 
     </div>
     </div>
