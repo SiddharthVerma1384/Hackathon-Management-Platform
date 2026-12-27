@@ -1,12 +1,4 @@
-interface HackathonCardProps {
-  title: string;
-  image: string;
-  tracks: string[];
-  registrationEnds: string;
-  startDate: string;
-  endDate: string;
-  className?: string;
-}
+import type { HackathonCardProps } from "@/types/hackathon";
 
 function HackathonCard({
   title,
