@@ -48,10 +48,6 @@ export default function Login() {
               onSubmit={(e) => {
                 e.preventDefault();
 
-                const formData = new FormData(e.currentTarget);
-                const email = formData.get("email");
-                const password = formData.get("password");
-
                 // Connect your login authentication here.
               }}
             >
