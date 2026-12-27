@@ -12,7 +12,7 @@ class HackathonCreate(BaseModel):
     location:Optional[str]=None
     prize_pool:Optional[str]=None
     registration_deadline:Optional[date]=None
-
+    image_url: str | None = None
 
 class HackathonResponse(HackathonCreate):
     hack_id:int

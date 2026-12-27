@@ -11,3 +11,13 @@ __pycache__/
 
 # IDE
 .vscode/
+
+# Environment variables
+backend/.env
+
+# Python virtual environment
+backend/venv/
+
+# Python cache
+**/__pycache__/
+*.py[cod]

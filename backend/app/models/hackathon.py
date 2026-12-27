@@ -1,5 +1,5 @@
 from sqlalchemy import Column, BigInteger, String, Integer, Date
-from database import Base
+from app.database import Base
 
 class Hackathon(Base):
     __tablename__="hackathons"
@@ -14,3 +14,4 @@ class Hackathon(Base):
     location=Column(String(255))
     prize_pool=Column(String(100))
     registration_deadline=Column(Date)
+    image_url = Column(String, nullable=True)
