@@ -30,19 +30,16 @@ function HackathonCard({
       `}
     >
 
-      {/* Image */}
       <img
         className="w-full aspect-video object-cover rounded-lg"
         src={image ?? "/hack1.png"}
         alt={title}
       />
 
-      {/* Hackathon Name */}
       <b className="block text-[clamp(1.0625rem,0.95rem+0.4vw,1.25rem)] leading-snug font-bold mt-3 break-words">
         {title}
       </b>
 
-      {/* Tracks */}
       <div className="flex flex-wrap gap-2 mt-2 sm:mt-3">
 
         {tracks.map((track) => (
@@ -57,7 +54,6 @@ function HackathonCard({
 
       </div>
 
-      {/* Dates */}
       <div className="mt-3 sm:mt-4 mb-4 space-y-1.5 text-[clamp(0.8125rem,0.77rem+0.2vw,0.9375rem)] leading-relaxed">
 
         <p>
@@ -74,7 +70,6 @@ function HackathonCard({
 
       </div>
 
-      {/* Register/Login */}
       <Link
         href={`/hackathons/${hack_id}`}
         className="mt-auto flex min-h-11 items-center justify-center rounded-lg bg-blue-600 px-4 text-center text-white transition duration-200 hover:bg-blue-700 active:scale-95 active:bg-blue-800"
