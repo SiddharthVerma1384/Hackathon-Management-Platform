@@ -32,7 +32,7 @@ export default function SiteShell({
       <div className="hidden md:block md:flex-1" />
 
       {/* Animated Heading */}
-      <h1 className="flex-1 text-left md:text-center text-[clamp(1.5rem,1.1rem+2vw,2.5rem)] leading-tight font-black text-[#E6C6FF] font-serif">
+      <h1 className="flex-1 h-15 text-left md:text-center text-[clamp(1.5rem,1.1rem+2vw,2.5rem)] leading-tight font-black text-[#E6C6FF] font-serif">
         <TypeAnimation
           sequence={[
             "HACKHUB",

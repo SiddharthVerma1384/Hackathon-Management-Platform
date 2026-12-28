@@ -13,10 +13,32 @@ async function getJson<T>(path: string): Promise<T> {
   return response.json() as Promise<T>;
 }
 
-export function getHackathons(): Promise<Hackathon[]> {
-  return getJson<Hackathon[]>("/hackathons");
+function normalizeTracks(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+
+  return value.flatMap((track) =>
+    typeof track === "string"
+      ? track
+          .split(",")
+          .map((part) => part.trim())
+          .filter(Boolean)
+      : [],
+  );
 }
 
-export function getHackathon(hackathonId: number): Promise<Hackathon> {
-  return getJson<Hackathon>(`/hackathons/${hackathonId}`);
+function normalizeHackathon(hackathon: Hackathon): Hackathon {
+  return {
+    ...hackathon,
+    tracks: normalizeTracks(hackathon.tracks),
+  };
+}
+
+export async function getHackathons(): Promise<Hackathon[]> {
+  const hackathons = await getJson<Hackathon[]>("/hackathons");
+  return hackathons.map(normalizeHackathon);
+}
+
+export async function getHackathon(hackathonId: number): Promise<Hackathon> {
+  const hackathon = await getJson<Hackathon>(`/hackathons/${hackathonId}`);
+  return normalizeHackathon(hackathon);
 }

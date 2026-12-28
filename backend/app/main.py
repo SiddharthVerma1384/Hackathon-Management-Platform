@@ -105,7 +105,10 @@ def initialize_database():
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -162,7 +165,13 @@ async def create_hackathon(
             prize_pool=prize_pool,
             registration_deadline=registration_deadline,
             image_url=image_url,
-            tracks=tracks
+            # Store each comma-separated track as its own JSON array item.
+            tracks=[
+                part.strip()
+                for track in tracks
+                for part in track.split(",")
+                if part.strip()
+            ]
         )
 
         db.add(new_hackathon)

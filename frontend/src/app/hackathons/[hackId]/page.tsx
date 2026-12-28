@@ -93,7 +93,7 @@ function HackathonDetails() {
           <img
             src={hackathon.image_url}
             alt={hackathon.hack_name}
-            className="max-h-96 w-full object-cover"
+            className="max-h-90 w-300 p-15 pb-8"
           />
         )}
         <div className="space-y-6 p-5 sm:p-8">
@@ -115,12 +115,14 @@ function HackathonDetails() {
               <dt className="font-semibold">Registration closes</dt>
               <dd>{formatDate(hackathon.registration_deadline)}</dd>
             </div>
+          </dl>
+          <dl className="grid gap-4 sm:grid-cols-2">
             <div>
-              <dt className="font-semibold">Starts</dt>
+              <dt className="font-semibold">Hackathon Starts</dt>
               <dd>{formatDate(hackathon.start_date)}</dd>
             </div>
             <div>
-              <dt className="font-semibold">Ends</dt>
+              <dt className="font-semibold">Hackathon Ends</dt>
               <dd>{formatDate(hackathon.end_date)}</dd>
             </div>
             <div>
